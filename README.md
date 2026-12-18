@@ -215,6 +215,4 @@ flowchart TB
 - 测试未接入 CI（可加 GitHub Actions 起 MySQL service 后执行 `pytest`）；
 - 骨架偏单文件（`backend/server.js` 约 575 行），后续可拆 controller / service / repository 分层。
 
-## 致谢
 
-- 接口自动化测试的编排方式借鉴自 [`nanyu04/auto_api_test_framework`](https://github.com/nanyu04/auto_api_test_framework)（隔离 / Mock / 契约三保障、`conftest` 单一装配层、命令行模式切换）；本仓库的框架代码为本项目接口重新实现。
