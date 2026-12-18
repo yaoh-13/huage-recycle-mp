@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.npm-cache/
+
+# 本地环境与私密配置
+.env
+backend/.env
+project.private.config.json
+
+# 测试/运行产物
+reports/
+*.log
+.DS_Store
