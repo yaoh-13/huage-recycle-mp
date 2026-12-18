@@ -1,0 +1,77 @@
+<view class="admin-page">
+  <view class="admin-nav">
+    <view class="admin-tab {{tab === 'orders' ? 'active' : ''}}" data-tab="orders" bindtap="onTab">报单处理</view>
+    <view class="admin-tab {{tab === 'price' ? 'active' : ''}}" data-tab="price" bindtap="onTab">报价管理</view>
+  </view>
+
+  <!-- 报单处理 -->
+  <view class="admin-panel" wx:if="{{tab === 'orders'}}">
+    <view class="admin-hint">用户提交报单后自动记为「待入库」；可按流程调整为 待入库 / 待出货 / 待结算 / 已结算 / 退货，调整为「已结算」时需录入结算金额</view>
+
+    <view class="admin-search">
+      <image class="admin-search-ic" src="/images/ic-search.png" mode="aspectFit" />
+      <input id="adminSearchInput" class="admin-search-input" placeholder="搜索报单号 / 快递单号 / 姓名 / 手机号 / 物品 / 状态" placeholder-class="ph" value="{{keyword}}" confirm-type="search" bindinput="onKeyword" />
+      <view id="adminSearchClear" class="admin-search-clear" wx:if="{{keyword}}" catchtap="clearKeyword">×</view>
+    </view>
+    <view class="admin-result" wx:if="{{keyword}}">找到 {{orders.length}} 条报单（共 {{total}} 条）</view>
+
+    <view class="admin-empty" wx:if="{{loading && !orders.length}}">加载中…</view>
+    <block wx:elif="{{orders.length}}">
+      <view class="flow-card" wx:for="{{orders}}" wx:key="id">
+        <view class="fc-head">
+          <text class="fc-express">{{item.express}}</text>
+          <text class="fc-no">{{item.trackingNo}}</text>
+          <text class="fc-status {{item.statusClass}}">{{item.status}}</text>
+        </view>
+        <view class="fc-items">{{item.itemsText}}</view>
+        <view class="fc-meta">{{item.time}}</view>
+        <view class="fc-meta">{{item.userName}} | {{item.payMethod}} | {{item.phone}} · 入库物品 {{item.itemCount}} 件<text wx:if="{{item.status === '已结算'}}"> · 结算金额 ¥{{item.amountText}}</text></view>
+        <view class="admin-order-status-row">
+          <view class="admin-sbtn {{item.status === st ? 'on' : ''}}" wx:for="{{statuses}}" wx:for-item="st" wx:for-index="si" wx:key="*this" data-id="{{item.id}}" data-status="{{st}}" bindtap="setStatus">{{st}}</view>
+        </view>
+      </view>
+    </block>
+    <view class="admin-empty" wx:else>{{keyword ? '未找到相关报单' : '暂无报单'}}</view>
+  </view>
+
+  <!-- 报价管理 -->
+  <block wx:else>
+    <scroll-view class="admin-brand-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="chip {{index === activeTab ? 'on' : ''}}" wx:for="{{priceTabs}}" wx:key="name" data-i="{{index}}" bindtap="onPriceTab">{{item.name}}</view>
+    </scroll-view>
+    <scroll-view class="admin-brand-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="chip {{item === activeBrand ? 'on' : ''}}" wx:for="{{brands}}" wx:key="*this" data-brand="{{item}}" bindtap="onBrand">{{item}}</view>
+    </scroll-view>
+    <view class="admin-panel">
+      <view class="admin-hint">点击「改价」修改对应配置的回收参考价（0~999999 整数元），保存后报价页实时生效</view>
+      <block wx:if="{{groups.length}}">
+        <view class="admin-pg-card" wx:for="{{groups}}" wx:for-item="g" wx:for-index="gi" wx:key="title">
+          <view class="admin-pg-title">{{g.title}}<text class="pg-time">{{g.time}}</text></view>
+          <view class="admin-price-row" wx:for="{{g.rows}}" wx:for-item="r" wx:for-index="ri" wx:key="cfg">
+            <text class="admin-cfg">{{r.cfg}}</text>
+            <view class="admin-price">{{r.price}}</view>
+            <view class="admin-edit" data-gi="{{gi}}" data-ri="{{ri}}" bindtap="editPrice">改价</view>
+          </view>
+        </view>
+      </block>
+      <view class="admin-empty" wx:else>该品牌暂无报价</view>
+    </view>
+  </block>
+
+  <!-- 已结算 · 输入结算金额 -->
+  <view class="mask" wx:if="{{settleShow}}" bindtap="closeSettle">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">输入结算金额</view>
+      <view class="sheet-sub">{{settleInfo}}</view>
+      <view class="admin-settle-box">
+        <text class="admin-settle-yen">¥</text>
+        <input id="settleInput" class="admin-settle-field" type="digit" maxlength="10" value="{{settleAmount}}" placeholder="请输入结算金额" placeholder-class="ph" bindinput="onSettleInput" confirm-type="done" bindconfirm="confirmSettle" />
+      </view>
+      <view class="admin-settle-tip">确认后报单状态变为「已结算」，用户可在「我的报单」查看结算金额</view>
+      <view class="sm-btns">
+        <view id="settleCancel" class="btn btn-ghost flex1" bindtap="closeSettle">取消</view>
+        <view id="settleConfirm" class="btn btn-grad flex1 {{settleSaving ? 'disabled' : ''}}" bindtap="confirmSettle">{{settleSaving ? '提交中…' : '确认结算'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

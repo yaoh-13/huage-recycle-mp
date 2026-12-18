@@ -1,0 +1,37 @@
+<view class="acc-page">
+  <view class="acc-notice">
+    <text class="acc-notice-ic">ⓘ</text>
+    <text>如需修改已报单的收款信息请联系财务</text>
+  </view>
+
+  <view class="acc-wrap">
+    <view class="acc-card" wx:for="{{accounts}}" wx:key="id">
+      <text class="acc-text">{{item.name}}  |  {{item.type}}  |  {{item.account}}</text>
+      <view class="acc-edit" data-id="{{item.id}}" bindtap="onEdit">
+        <image class="acc-edit-img" src="/images/ic-edit.png" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="acc-empty" wx:if="{{loaded && !accounts.length}}">暂无收款方式</view>
+  </view>
+
+  <view class="acc-add-bar">
+    <view class="acc-add" bindtap="onAdd">+ 新增收款方式</view>
+  </view>
+
+  <view class="mask" wx:if="{{showForm}}" bindtap="closeForm">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{editingId ? '编辑收款方式' : '新增收款方式'}}</view>
+      <view class="sheet-sub">收款账户信息仅用于回收打款</view>
+      <view class="form-label">姓名</view>
+      <input class="f-input" placeholder="请输入姓名" value="{{form.name}}" data-k="name" bindinput="onFormInput" />
+      <view class="form-label">收款类型</view>
+      <view class="select-row" bindtap="pickType"><text>{{form.type}}</text><text class="chev">›</text></view>
+      <view class="form-label">收款账号</view>
+      <input class="f-input" placeholder="请输入支付宝账号 / 微信号 / 银行卡号" value="{{form.account}}" data-k="account" bindinput="onFormInput" />
+      <view class="sm-btns">
+        <view class="btn btn-ghost flex1" bindtap="closeForm">取消</view>
+        <view class="btn btn-grad flex1" bindtap="save">{{saving ? '保存中…' : '保存'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

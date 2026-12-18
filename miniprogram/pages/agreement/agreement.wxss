@@ -1,0 +1,88 @@
+/* pages/agreement/agreement.wxss —— 用户协议 / 隐私协议 / 交易规范 阅读页 */
+.ag-page {
+  padding: 24rpx 24rpx 60rpx;
+}
+
+.ag-card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 44rpx 34rpx 40rpx;
+  box-shadow: 0 8rpx 30rpx rgba(35, 55, 120, 0.06);
+}
+
+.ag-doc-title {
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #1a2236;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.ag-meta {
+  margin-top: 10rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #9aa1b2;
+  line-height: 1.6;
+}
+
+.ag-divider {
+  height: 2rpx;
+  background: #eef1f8;
+  margin: 30rpx 0 8rpx;
+}
+
+.ag-blk {
+  font-size: 27rpx;
+  color: #4a5265;
+  line-height: 1.85;
+  text-align: justify;
+  word-break: break-all;
+}
+
+.ag-p {
+  margin-top: 14rpx;
+}
+
+.ag-h {
+  margin-top: 40rpx;
+  padding-left: 18rpx;
+  border-left: 8rpx solid #4a7cf7;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1a2236;
+  line-height: 1.45;
+}
+
+.ag-sub {
+  margin-top: 26rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2b3550;
+  line-height: 1.5;
+}
+
+.ag-li {
+  position: relative;
+  margin-top: 10rpx;
+  padding-left: 26rpx;
+}
+
+.ag-li::before {
+  content: '';
+  position: absolute;
+  left: 4rpx;
+  top: 20rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #b9c8f5;
+}
+
+.ag-foot {
+  margin-top: 34rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #b3bac9;
+  letter-spacing: 4rpx;
+}

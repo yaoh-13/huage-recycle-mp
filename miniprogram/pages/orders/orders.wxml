@@ -1,0 +1,73 @@
+<import src="/templates/watermark.wxml" />
+<view class="page-orders">
+  <view class="orders-wrap">
+    <view class="o-search">
+      <view class="os-input">
+        <image class="ic ps-ic" src="/images/ic-search.png" mode="aspectFit" />
+        <input class="ps-input" placeholder="请输入关键字" placeholder-class="ph" value="{{keyword}}" bindinput="onKeyword" confirm-type="search" bindconfirm="onSearch" />
+      </view>
+      <view class="os-btn" bindtap="onSearch">搜索</view>
+    </view>
+
+    <view class="o-tabs">
+      <view class="o-tab {{item.key === tab ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="key" data-tab="{{item.key}}" bindtap="onTab">{{item.label}}</view>
+    </view>
+
+    <block wx:if="{{shown.length}}">
+      <view class="o-card" wx:for="{{shown}}" wx:key="id">
+        <view class="o-head">
+          <text class="o-express">{{item.express}}</text>
+          <text class="o-no">{{item.trackingNo}}</text>
+          <view class="o-copy" catchtap="onCopy" data-no="{{item.trackingNo}}">
+            <view class="copy-box"></view>
+            <view class="copy-box copy-box2"></view>
+          </view>
+          <text class="o-status {{item.statusKey}}">{{item.status}}</text>
+        </view>
+        <view class="o-items">{{item.itemsText}}</view>
+        <view class="o-meta"><image class="o-ic" src="/images/ic-clock.png" mode="aspectFit" /><text>{{item.time}}</text></view>
+        <view class="o-meta">
+          <image class="o-ic" src="/images/ic-user.png" mode="aspectFit" />
+          <text>{{item.userName}}<text class="sep"> | </text>{{item.payMethod}}<text class="sep"> | </text>{{item.phone}}</text>
+        </view>
+        <view class="o-meta" wx:if="{{item.status === '已结算'}}">
+          <image class="o-ic" src="/images/ic-yen.png" mode="aspectFit" />
+          <text>结算金额 ¥{{item.amountText}}</text>
+        </view>
+        <view class="o-foot">
+          <view class="o-count"><image class="o-cic" src="/images/ic-box.png" mode="aspectFit" /><text>入库物品 {{item.itemCount}} 件</text></view>
+          <text class="o-link" catchtap="onView" data-id="{{item.id}}">点击查看</text>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:elif="{{!loading}}">
+      <image class="empty-ic" src="/images/ic-clip-g.png" mode="aspectFit" />
+      <text>{{applied ? '未找到相关报单' : '暂无报单记录'}}</text>
+    </view>
+    <view class="loading-txt" wx:if="{{loading && !shown.length}}">加载中…</view>
+  </view>
+
+  <view class="mask" wx:if="{{detailShow}}" bindtap="closeDetail">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">报单详情</view>
+      <scroll-view scroll-y class="dt-body">
+        <view class="dt-row"><text class="dt-k">报单号</text><text class="dt-v">{{detail.id}}</text></view>
+        <view class="dt-row"><text class="dt-k">当前状态</text><text class="dt-v">{{detail.status}}</text></view>
+        <view class="dt-row" wx:if="{{detail.settled}}"><text class="dt-k">结算金额</text><text class="dt-v">¥{{detail.amountText}}</text></view>
+        <view class="dt-row"><text class="dt-k">快递公司</text><text class="dt-v">{{detail.express}}</text></view>
+        <view class="dt-row"><text class="dt-k">快递单号</text><text class="dt-v">{{detail.trackingNo}}</text></view>
+        <view class="dt-row">
+          <text class="dt-k">回收物品</text>
+          <text class="dt-v"><block wx:for="{{detail.items}}" wx:key="*this">{{item}}{{index < detail.items.length - 1 ? '；' : ''}}</block></text>
+        </view>
+        <view class="dt-row"><text class="dt-k">入库物品</text><text class="dt-v">{{detail.itemCount}} 件</text></view>
+        <view class="dt-row"><text class="dt-k">收款方式</text><text class="dt-v">{{detail.payMethod}}</text></view>
+        <view class="dt-row"><text class="dt-k">收货信息</text><text class="dt-v">{{detail.recvText}}</text></view>
+        <view class="dt-row"><text class="dt-k">提交人</text><text class="dt-v">{{detail.userName}} {{detail.phone}}</text></view>
+        <view class="dt-row"><text class="dt-k">提交时间</text><text class="dt-v">{{detail.time}}</text></view>
+      </scroll-view>
+      <view class="btn btn-ghost sheet-close" bindtap="closeDetail">关闭</view>
+    </view>
+  </view>
+</view>
+<template is="watermark" data="{{wmItems}}" />

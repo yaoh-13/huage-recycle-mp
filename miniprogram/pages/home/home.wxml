@@ -1,0 +1,102 @@
+<import src="/templates/watermark.wxml" />
+<view class="page-home" wx:if="{{loaded}}">
+  <view class="hero">
+    <view class="brandline">
+      <view class="logo">华</view>
+      <view>
+        <view class="brandname">{{appName}}</view>
+        <view class="brand-sub">HuaGe Recycle · 源头高价回收</view>
+      </view>
+    </view>
+    <view class="slogan-main">{{slogan.main}}</view>
+    <view class="slogan-sub">{{slogan.sub}}</view>
+    <view class="searchbar">
+      <image class="ic si-ic" src="/images/ic-search.png" mode="aspectFit" />
+      <input class="sinput" placeholder="搜索机型 / 品牌，如 Mate 80 Pro" placeholder-class="ph" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="doSearch" confirm-type="search" />
+      <view class="sbtn" bindtap="doSearch">搜索</view>
+    </view>
+  </view>
+
+  <view class="sheet-wrap">
+    <view class="notice-bar">
+      <image class="ic nb-ic" src="/images/ic-megaphone.png" mode="aspectFit" />
+      <swiper class="nb-swiper" vertical autoplay circular interval="3600" duration="300">
+        <swiper-item wx:for="{{announcements}}" wx:key="*this">
+          <view class="nb-item"><text class="nb-text">{{item}}</text></view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <view class="card addr-card">
+      <view class="addr-head">
+        <image class="ic addr-ic" src="/images/ic-pin-b.png" mode="aspectFit" />
+        <text class="addr-title">默认回收地址</text>
+        <text class="addr-tag">寄件回收</text>
+      </view>
+      <view class="addr-name">{{user.name}}<text class="addr-phone">{{user.phone}}</text></view>
+      <view class="addr-text">{{user.address}}</view>
+      <view class="addr-note"><image class="ic note-ic" src="/images/ic-shield.png" mode="aspectFit" /><text>信息仅用于回收履约，平台全程脱敏保护</text></view>
+      <view class="btn btn-grad addr-btn" bindtap="copyAddress"><image class="ic btn-ic" src="/images/ic-copy-w.png" mode="aspectFit" /><text>复制回收地址</text></view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">回收品类</text>
+        <text class="link-btn" bindtap="goShip">一键报单 ›</text>
+      </view>
+      <view class="cat-grid">
+        <view class="cat-item" wx:for="{{categories}}" wx:key="id" bindtap="goShip">
+          <view class="cat-ic ic-{{item.id}}"><image class="cat-emoji" src="{{item.iconSrc}}" mode="aspectFit" /></view>
+          <text class="cat-name">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="btn btn-grad" bindtap="goShip">一键报单</view>
+    </view>
+
+    <view class="price-cards">
+      <view class="pcard" wx:for="{{priceCards}}" wx:key="label" bindtap="goPrice">
+        <text class="pcard-tag">{{item.label}}</text>
+        <view class="pcard-name">{{item.name}}</view>
+        <view class="pcard-price"><text class="yen">¥</text>{{item.priceText}}</view>
+        <view class="pcard-foot">今日回收参考价 ›</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">回收流程</text>
+        <text class="muted">4 步极速到账</text>
+      </view>
+      <view class="flow">
+        <view class="flow-step" wx:for="{{flow}}" wx:key="*this">
+          <view class="flow-dot">{{index + 1}}</view>
+          <view class="flow-line" wx:if="{{index < flow.length - 1}}"></view>
+          <view class="flow-label">{{item}}</view>
+        </view>
+      </view>
+      <view class="flow-tip"><image class="ic note-ic" src="/images/ic-shield.png" mode="aspectFit" /><text>回收前请退出账号并清除数据，质检通过后 24h 内打款</text></view>
+    </view>
+
+    <view class="footer-note">{{appName}} V0.1 · 报价每日更新 · 实际价格以质检为准</view>
+  </view>
+
+  <view class="cs-fab" catchtap="openCS">
+    <image class="cs-emoji" src="/images/ic-chat-w.png" mode="aspectFit" />
+    <text class="cs-txt">客服</text>
+  </view>
+
+  <view class="mask" wx:if="{{showCS}}" bindtap="closeCS">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">在线客服</view>
+      <view class="sheet-sub">工作时间 09:00 - 22:00（北京时间）</view>
+      <view class="sm-row"><text>客服微信</text><text class="sm-b">{{csWechat}}</text></view>
+      <view class="sm-row"><text>服务热线</text><text class="sm-b">{{csPhone}}</text></view>
+      <view class="sm-row"><text>温馨提示</text><text class="sm-tip">仅通过以上渠道咨询回收业务，谨防冒充</text></view>
+      <view class="sm-btns">
+        <view class="btn btn-ghost flex1" bindtap="closeCS">关闭</view>
+        <view class="btn btn-grad flex1" bindtap="copyWechat">复制微信号</view>
+      </view>
+    </view>
+  </view>
+</view>
+<template is="watermark" data="{{wmItems}}" />

@@ -1,0 +1,16 @@
+<view class="flow-page">
+  <block wx:if="{{list.length}}">
+    <view class="flow-card" wx:for="{{list}}" wx:key="id">
+      <view class="fc-head">
+        <text class="fc-express">{{item.express}}</text>
+        <text class="fc-no">{{item.trackingNo}}</text>
+        <text class="fc-status {{item.statusKey}}">{{item.status}}</text>
+      </view>
+      <view class="fc-items">{{item.itemsText}}</view>
+      <view class="fc-meta">{{item.time}}</view>
+      <view class="fc-meta">入库物品 {{item.itemCount}} 件<text wx:if="{{item.status === '已结算'}}"> · 结算金额 ¥{{item.amountText}}</text></view>
+    </view>
+  </block>
+  <view class="admin-empty" wx:elif="{{loaded}}">{{emptyTip}}</view>
+  <view class="admin-empty" wx:else>加载中…</view>
+</view>

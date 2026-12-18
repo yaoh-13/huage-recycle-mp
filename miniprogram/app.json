@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/price/price",
+    "pages/pricing/pricing",
+    "pages/mine/mine",
+    "pages/ship/ship",
+    "pages/orders/orders",
+    "pages/login/login",
+    "pages/agreement/agreement",
+    "pages/profile/profile",
+    "pages/accounts/accounts",
+    "pages/flow/flow",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#4a7cf7",
+    "navigationBarTitleText": "华哥回收",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f3f5fb",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8a91a3",
+    "selectedColor": "#4a7cf7",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/price/price",
+        "text": "回收价",
+        "iconPath": "images/tab-price.png",
+        "selectedIconPath": "images/tab-price-on.png"
+      },
+      {
+        "pagePath": "pages/pricing/pricing",
+        "text": "定价求货",
+        "iconPath": "images/tab-pricing.png",
+        "selectedIconPath": "images/tab-pricing-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,43 @@
+<import src="/templates/watermark.wxml" />
+<view class="page-price" wx:if="{{loaded}}">
+  <view class="price-head">
+    <view class="ph-title">全新<text class="ph-pill">每日更新</text></view>
+    <view class="ph-sub">全新机回收参考价 · 每日 09:30 更新 · 数据仅供参考</view>
+  </view>
+
+  <scroll-view class="ptabs" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="ptab {{index === activeTab ? 'active' : ''}}" wx:for="{{priceTabs}}" wx:key="name" data-i="{{index}}" bindtap="onTabTap">{{item.name}}</view>
+  </scroll-view>
+
+  <view class="price-main">
+    <view class="brand-side">
+      <view class="brand-item {{item === activeBrand ? 'active' : ''}}" wx:for="{{brands}}" wx:key="*this" data-brand="{{item}}" bindtap="onBrandTap">{{item}}</view>
+    </view>
+    <view class="price-list">
+      <block wx:if="{{groups.length}}">
+        <view class="pg-card" wx:for="{{groups}}" wx:for-item="g" wx:for-index="gi" wx:key="title">
+          <view class="pg-top">
+            <text class="pg-title">{{g.title}}</text>
+            <text class="pg-time">{{g.time}}</text>
+          </view>
+          <view class="pg-badge" wx:if="{{g.badge}}">{{g.badge}}</view>
+          <view class="pg-row" wx:for="{{g.rows}}" wx:for-item="r" wx:for-index="ri" wx:key="cfg">
+            <text class="pg-cfg">{{r.cfg}}</text>
+            <view class="pg-right">
+              <view class="pg-price" catchtap="onPriceTap">{{r.price}}</view>
+              <text class="pg-old">0</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view class="empty" wx:else>
+        <image class="empty-ic" src="/images/ic-tag.png" mode="aspectFit" />
+        <text>该品牌暂无报价</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="price-note">划线为当天报价未更新，点击价格可查看历史报价</view>
+  <view class="price-note2">实际价格以质检为准 · 报价每日更新</view>
+</view>
+<template is="watermark" data="{{wmItems}}" />

@@ -1,0 +1,27 @@
+/* pages/admin/admin.wxss */
+.ph { color: #a4abbb; }
+.admin-search {
+  display: flex; align-items: center;
+  background: #ffffff; border: 2rpx solid #e8ecf6; border-radius: 24rpx;
+  padding: 0 20rpx; height: 84rpx; margin-bottom: 16rpx;
+}
+.admin-search-ic { width: 32rpx; height: 32rpx; flex: 0 0 32rpx; margin-right: 12rpx; }
+.admin-search-input { flex: 1; min-width: 0; height: 84rpx; font-size: 27rpx; color: #1a2236; }
+.admin-search-clear {
+  flex: 0 0 48rpx; width: 48rpx; height: 48rpx; border-radius: 50%;
+  background: #eef1f8; color: #8a93a6; font-size: 32rpx; line-height: 46rpx; text-align: center;
+}
+.admin-result { font-size: 24rpx; color: #7a8296; margin: 0 4rpx 16rpx; }
+
+.admin-order-status-row { gap: 10rpx; }
+.admin-sbtn { height: 62rpx; font-size: 24rpx; padding: 0; white-space: nowrap; }
+.admin-sbtn.on { background: #4a7cf7; }
+
+.admin-settle-box {
+  display: flex; align-items: center; gap: 12rpx;
+  border: 2rpx solid #e7ebf4; border-radius: 22rpx;
+  height: 108rpx; padding: 0 26rpx; margin-top: 20rpx; background: #fafbfe;
+}
+.admin-settle-yen { font-size: 44rpx; font-weight: 800; color: #4a7cf7; }
+.admin-settle-field { flex: 1; min-width: 0; height: 108rpx; font-size: 42rpx; font-weight: 700; color: #1a2236; }
+.admin-settle-tip { font-size: 23rpx; color: #8a93a6; line-height: 1.6; margin-top: 14rpx; }

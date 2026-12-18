@@ -1,0 +1,75 @@
+/* pages/profile/profile.wxss —— 个人账户信息 */
+.pf-page {
+  padding: 28rpx 24rpx 40rpx;
+}
+
+.pf-card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  margin-bottom: 26rpx;
+  box-shadow: 0 8rpx 30rpx rgba(35, 55, 120, 0.06);
+  overflow: hidden;
+}
+
+.pf-cell {
+  display: flex;
+  align-items: center;
+  padding: 34rpx 30rpx;
+  position: relative;
+}
+
+.pf-cell + .pf-cell {
+  border-top: 2rpx solid #f1f3f9;
+}
+
+.pf-cell:active {
+  background: #f7f9ff;
+}
+
+.pf-ic {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 22rpx;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.pf-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 30rpx;
+  color: #1a2236;
+  line-height: 1.4;
+}
+
+.pf-arrow {
+  flex: 0 0 auto;
+  color: #b9c0d0;
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1;
+  padding-left: 16rpx;
+}
+
+.pf-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a2236;
+  letter-spacing: 2rpx;
+}
+
+.pf-action + .pf-action {
+  border-top: 2rpx solid #f1f3f9;
+}
+
+.pf-action:active {
+  background: #f7f9ff;
+}
+
+.pf-action.pf-danger {
+  color: #f0524a;
+}

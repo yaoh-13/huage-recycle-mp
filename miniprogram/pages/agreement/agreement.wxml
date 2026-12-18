@@ -1,0 +1,9 @@
+<view class="ag-page">
+  <view class="ag-card">
+    <view class="ag-doc-title">{{doc.docTitle}}</view>
+    <view class="ag-meta" wx:for="{{doc.meta}}" wx:key="*this">{{item}}</view>
+    <view class="ag-divider"></view>
+    <view wx:for="{{doc.blocks}}" wx:key="index" class="ag-blk ag-{{item.k}}">{{item.t}}</view>
+  </view>
+  <view class="ag-foot">— 华哥回收 —</view>
+</view>

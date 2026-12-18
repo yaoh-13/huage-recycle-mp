@@ -1,0 +1,51 @@
+<import src="/templates/watermark.wxml" />
+<view class="page-pricing" wx:if="{{loaded}}">
+  <view class="sub-head">
+    <view class="sh-title">定价求货</view>
+    <view class="sh-sub">勾选意向机型，提交后按当日报价回收</view>
+  </view>
+
+  <view class="psearch">
+    <image class="ic ps-ic" src="/images/ic-search.png" mode="aspectFit" />
+    <input class="ps-input" placeholder="搜索品牌 / 机型，如 Mate 80" placeholder-class="ph" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" />
+    <view class="clear-btn" wx:if="{{keyword}}" bindtap="onClear">×</view>
+  </view>
+
+  <scroll-view class="btabs" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="btab {{item.key === activeBrand ? 'active' : ''}}" wx:for="{{brandTabs}}" wx:key="key" data-k="{{item.key}}" bindtap="onBrandTap">{{item.label}}</view>
+  </scroll-view>
+
+  <view class="goods-list">
+    <block wx:if="{{goodsView.length}}">
+      <view class="g-item {{item.on ? 'selected' : ''}}" wx:for="{{goodsView}}" wx:key="id" data-id="{{item.id}}" bindtap="onItemTap">
+        <view class="g-main">
+          <view class="g-line1">
+            <text class="g-name">{{item.name}}</text>
+            <text class="hot" wx:if="{{item.hot}}">热</text>
+          </view>
+          <view class="g-line2">{{item.price}}</view>
+        </view>
+        <view class="g-side">
+          <view class="g-date">{{item.date}}</view>
+          <view class="g-arrive">{{item.arrive}}</view>
+        </view>
+        <view class="g-ind">
+          <view class="g-check" wx:if="{{item.on}}">✓</view>
+          <text class="g-arrow" wx:else>›</text>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>
+      <image class="empty-ic" src="/images/ic-clip-g.png" mode="aspectFit" />
+      <text>{{keyword ? '未找到相关机型，试试其他关键词' : '暂无求货机型'}}</text>
+    </view>
+  </view>
+
+  <view class="risk-note"><image class="ic risk-ic" src="/images/ic-alert.png" mode="aspectFit" /><text>多次提交定价未到货的，将拉入黑名单</text></view>
+
+  <view class="selbar">
+    <view class="sel-info">已选中 <text class="sel-num">{{selectedCount}}</text> 件</view>
+    <view class="submit-btn {{selectedCount === 0 ? 'disabled' : ''}}" bindtap="submit">{{submitting ? '提交中…' : '提交定价'}}</view>
+  </view>
+</view>
+<template is="watermark" data="{{wmItems}}" />

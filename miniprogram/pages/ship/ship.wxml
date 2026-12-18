@@ -1,0 +1,69 @@
+<import src="/templates/watermark.wxml" />
+<view class="page-ship">
+  <view class="ship-wrap">
+    <view class="card ship-recv">
+      <view class="sr-top">
+        <text class="sr-name">收货人：{{recv.name}}</text>
+        <text class="sr-phone">{{recv.phone}}</text>
+      </view>
+      <view class="sr-addr">{{recv.address}}</view>
+    </view>
+
+    <view class="card ship-pay" bindtap="choosePay">
+      <text class="{{pay ? 'pay-picked' : 'pay-txt'}}">{{pay || '请选择收款方式'}}</text>
+      <image class="ic edit-ic" src="/images/ic-edit.png" mode="aspectFit" />
+    </view>
+
+    <view class="card ship-form">
+      <view class="f-block">
+        <view class="f-label"><text class="req">*</text><text>回收物品(到货不卖的请备注“寄存”):</text></view>
+        <view class="item-row" wx:for="{{items}}" wx:key="index">
+          <input class="item-name" placeholder="请输入物品名称" placeholder-class="ph" value="{{item.name}}" data-i="{{index}}" bindinput="onItemName" />
+          <view class="stepper">
+            <view class="step-btn {{item.count <= 1 ? 'off' : ''}}" data-i="{{index}}" data-act="minus" bindtap="onStep">−</view>
+            <text class="step-num">{{item.count}}</text>
+            <view class="step-btn" data-i="{{index}}" data-act="plus" bindtap="onStep">+</view>
+          </view>
+          <view class="item-del" wx:if="{{items.length > 1}}" data-i="{{index}}" bindtap="onDelItem">×</view>
+        </view>
+        <view class="item-add" bindtap="onAddItem">+</view>
+      </view>
+
+      <view class="f-block">
+        <view class="f-label"><text class="req">*</text><text>快递公司:</text></view>
+        <view class="select-row" bindtap="chooseExpress">
+          <text>{{express || '请选择快递公司'}}</text>
+          <text class="chev">›</text>
+        </view>
+      </view>
+
+      <view class="f-block">
+        <view class="f-label"><text class="req">*</text><text>快递单号(多个快递单号</text><text class="must">必须</text><text>用“,”隔开):</text></view>
+        <view class="tracking-box">
+          <textarea class="tracking-input" placeholder="请输入快递单号" placeholder-class="ph" maxlength="500" value="{{tracking}}" bindinput="onTracking" />
+          <view class="scan-btn" bindtap="noopScan"><image class="scan-ic" src="/images/ic-scan.png" mode="aspectFit" /></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="agree-row" bindtap="toggleAgree">
+      <view class="cb {{agreed ? 'on' : ''}}">✓</view>
+      <view class="agree-txt">我已阅读并同意 <text class="agree-link" catchtap="showRule" data-k="service">商品寄售服务规则</text> 和 <text class="agree-link" catchtap="showRule" data-k="privacy">隐私协议</text></view>
+    </view>
+  </view>
+
+  <view class="ship-bar">
+    <view class="ship-submit {{valid ? '' : 'disabled'}}" bindtap="submit">{{submitting ? '提交中…' : '提交'}}</view>
+  </view>
+
+  <view class="mask" wx:if="{{ruleShow}}" bindtap="closeRule">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{ruleTitle}}</view>
+      <scroll-view scroll-y class="rule-body">
+        <view class="rule-line {{item.head ? 'rl-h' : ''}}" wx:for="{{ruleLines}}" wx:key="text">{{item.text}}</view>
+      </scroll-view>
+      <view class="btn btn-ghost sheet-close" bindtap="closeRule">关闭</view>
+    </view>
+  </view>
+</view>
+<template is="watermark" data="{{wmItems}}" />

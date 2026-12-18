@@ -1,0 +1,29 @@
+<view class="pf-page">
+  <view class="pf-card">
+    <view class="pf-cell" data-type="user" bindtap="openDoc">
+      <image class="pf-ic" src="/images/ic-docedit.png" mode="aspectFit" />
+      <text class="pf-label">用户协议</text>
+      <text class="pf-arrow">›</text>
+    </view>
+    <view class="pf-cell" data-type="privacy" bindtap="openDoc">
+      <image class="pf-ic" src="/images/ic-shield.png" mode="aspectFit" />
+      <text class="pf-label">隐私协议</text>
+      <text class="pf-arrow">›</text>
+    </view>
+    <view class="pf-cell" data-type="rules" bindtap="openDoc">
+      <image class="pf-ic" src="/images/ic-rules.png" mode="aspectFit" />
+      <text class="pf-label">交易规范</text>
+      <text class="pf-arrow">›</text>
+    </view>
+    <view class="pf-cell" bindtap="changePhone">
+      <image class="pf-ic" src="/images/ic-phone.png" mode="aspectFit" />
+      <text class="pf-label">更换手机号</text>
+      <text class="pf-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="pf-card">
+    <view class="pf-action" bindtap="switchAccount">切换账号</view>
+    <view class="pf-action pf-danger" bindtap="logout">退出登录</view>
+  </view>
+</view>
